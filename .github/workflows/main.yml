@@ -1,0 +1,25 @@
+name: Generate HTML
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Create final HTML
+        run: |
+          cp template.html final.html
+          sed -i 's/{{page_title}}/Best Resume Builder Online/g' final.html
+          sed -i 's/{{meta_description}}/Create ATS-friendly resumes for free/g' final.html
+          sed -i 's/{{h1}}/Free Resume Builder/g' final.html
+          sed -i 's/{{hero_text}}/Build professional resumes in minutes/g' final.html
+          sed -i 's/{{cta_text}}/Create Resume Now/g' final.html
+
+      - name: Save output
+        uses: actions/upload-artifact@v3
+        with:
+          name: html-output
+          path: final.html
